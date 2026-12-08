@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Прежде чем тратить тысячи на локальный ИИ, посмотри это | ИИ Мастодонт</title>
+<!-- seo:start -->
+<meta name="description" content="Насколько своя нейронка на компе отстаёт от Claude: видеокарты от 45 тысяч до компа за два миллиона и инструкция, как поставить свою нейронку.">
+<link rel="canonical" href="https://aimastodont.com/lokalnyy-ii/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ИИ Мастодонт">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Прежде чем тратить тысячи на локальный ИИ, посмотри это">
+<meta property="og:description" content="Насколько своя нейронка на компе отстаёт от Claude: видеокарты от 45 тысяч до компа за два миллиона и инструкция, как поставить свою нейронку.">
+<meta property="og:url" content="https://aimastodont.com/lokalnyy-ii/">
+<meta property="og:image" content="https://aimastodont.com/lokalnyy-ii/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Article","headline":"Прежде чем тратить тысячи на локальный ИИ, посмотри это","description":"Насколько своя нейронка на компе отстаёт от Claude: видеокарты от 45 тысяч до компа за два миллиона и инструкция, как поставить свою нейронку.","inLanguage":"ru",
+  "mainEntityOfPage":"https://aimastodont.com/lokalnyy-ii/","datePublished":"2026-12-08","dateModified":"2026-12-08",
+  "author":{"@type":"Organization","name":"ИИ Мастодонт","url":"https://aimastodont.com/"},
+  "publisher":{"@type":"Organization","name":"ИИ Мастодонт","url":"https://aimastodont.com/"},
+  "image":"https://aimastodont.com/lokalnyy-ii/img/hero.jpg"},
+ {"@type":"BreadcrumbList","itemListElement":[
+  {"@type":"ListItem","position":1,"name":"ИИ Мастодонт","item":"https://aimastodont.com/"},
+  {"@type":"ListItem","position":2,"name":"Прежде чем тратить тысячи на локальный ИИ, посмотри это","item":"https://aimastodont.com/lokalnyy-ii/"}]}
+]}
+</script>
+<!-- seo:end -->
+<style>
+@font-face{font-family:"Benzin";src:url("fonts/Benzin-Semibold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Benzin";src:url("fonts/Benzin-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Benzin";src:url("fonts/Benzin-ExtraBold.ttf") format("truetype");font-weight:800;font-display:swap}
+@font-face{font-family:"Onest";src:url("fonts/Onest-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Blender";src:url("fonts/BlenderPro-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+
+/* палитра снята с кадров ролика: чёрно-белая плёнка и один красный акцент */
+:root{--bg:#070707;--bg2:#0E0E0F;--bg3:#171718;--ink:#EFECE8;--dim:#9A948D;
+--line:rgba(239,236,232,.09);--line2:rgba(239,236,232,.2);
+--a1:#FF3B2F;--a2:#FF8A4C;--neon:#FF6A58;
+--pad:clamp(16px,4vw,64px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--a1) var(--bg2)}
+html::-webkit-scrollbar{width:12px}
+html::-webkit-scrollbar-track{background:var(--bg2)}
+html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--a1),var(--a2));border-radius:8px;border:3px solid var(--bg2)}
+html::-webkit-scrollbar-thumb:hover{background:var(--a1)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Onest",system-ui,sans-serif;
+font-size:clamp(16px,1.05vw,18px);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+background:radial-gradient(900px 600px at 8% 30%,rgba(255,59,47,.06),transparent 65%),
+radial-gradient(800px 560px at 96% 72%,rgba(255,138,76,.05),transparent 65%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.025;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{width:min(1080px,100%);margin:0 auto;padding:0 var(--pad);position:relative;z-index:2}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:url(#g);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.aura{position:fixed;width:640px;height:640px;left:-999px;top:-999px;pointer-events:none;z-index:1;
+transform:translate(-50%,-50%);
+background:radial-gradient(circle,rgba(255,59,47,.09),rgba(255,138,76,.035) 40%,transparent 64%)}
+.bar{position:fixed;left:0;top:0;height:3px;width:0;z-index:200;
+background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 0 18px rgba(255,59,47,.6)}
+
+nav{position:sticky;top:0;z-index:90;background:rgba(7,7,7,.82);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+background:linear-gradient(90deg,transparent,var(--a1) 30%,var(--a2) 70%,transparent)}
+.nav-in{display:flex;align-items:center;gap:22px;height:64px}
+.brand{font-family:"Benzin";font-weight:800;font-size:clamp(14px,1.3vw,17px);text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{font-family:"Blender";font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+color:var(--dim);text-decoration:none;padding:9px 13px;border-radius:3px;transition:color .25s,background .25s}
+.nav-links a:hover{color:var(--ink);background:rgba(239,236,232,.06)}
+@media(max-width:560px){.nav-links a{padding:8px 8px;font-size:12px;letter-spacing:.1em}.nav-in{gap:10px}}
+@media(max-width:400px){.nav-links a:last-child{display:none}}
+
+/* ШАПКА: кадр в родной пропорции 2048x1152, параллакс 0.06 */
+.hero{position:relative;height:min(56.25vw,calc(100vh - 64px),1075px);min-height:560px;overflow:hidden;background:var(--bg);
+border-bottom:1px solid rgba(239,236,232,.14)}
+.hero-frame{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);
+height:100%;aspect-ratio:2048/1152;max-width:100%;overflow:hidden;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
+mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.hero-img{display:block;width:100%;height:100%;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(180deg,rgba(7,7,7,.32) 0%,rgba(7,7,7,0) 9%,rgba(7,7,7,0) 40%,rgba(7,7,7,.55) 60%,rgba(7,7,7,.9) 80%,#070707 100%)}
+.hero-in{position:absolute;left:0;right:0;bottom:0;z-index:3;width:min(1080px,100%);margin:0 auto;
+padding:0 var(--pad) clamp(40px,5vw,80px)}
+.badge{display:inline-block;font-family:"Blender";font-weight:700;font-size:13px;letter-spacing:.26em;
+text-transform:uppercase;color:var(--a1);border:1px solid rgba(255,59,47,.7);padding:7px 14px 6px;border-radius:2px;
+background:rgba(7,7,7,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+h1{font-family:"Benzin";font-weight:800;text-transform:uppercase;margin:22px 0 0;max-width:20ch;
+font-size:clamp(26px,3.6vw,54px);line-height:1.04;letter-spacing:-.01em;
+text-shadow:0 6px 40px rgba(0,0,0,.9)}
+h1 em{font-style:normal;color:var(--neon);
+text-shadow:0 0 18px rgba(255,59,47,.9),0 0 46px rgba(255,59,47,.55),0 0 90px rgba(255,100,60,.4),0 4px 22px rgba(0,0,0,.95)}
+.sub{margin:18px 0 0;color:#D2CDC6;max-width:52ch;text-shadow:0 2px 16px rgba(0,0,0,.9)}
+.watch{display:inline-flex;align-items:center;gap:11px;margin-top:28px;
+background:linear-gradient(100deg,var(--a1),var(--a2));color:#070707;
+font-family:"Blender";font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;
+padding:15px 28px 14px;border-radius:3px;text-decoration:none;
+box-shadow:0 12px 34px rgba(255,59,47,.28);transition:transform .22s,box-shadow .22s}
+.watch .ico{stroke:currentColor;width:22px;height:22px}
+.watch:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 46px rgba(255,138,76,.38)}
+@media(max-width:980px){
+.hero{height:auto;overflow:visible}
+.hero-frame{position:relative;left:0;transform:none;width:100%;height:auto;max-width:none;
+-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.hero-img{height:auto;aspect-ratio:2048/1152}
+.hero::after{display:none}
+.hero-in{position:relative;margin-top:clamp(-90px,-9vw,-40px);padding-bottom:48px}
+}
+
+section{padding:clamp(56px,7vw,110px) 0;position:relative;z-index:2}
+h2{font-family:"Benzin";font-weight:700;text-transform:uppercase;margin:0 0 36px;
+font-size:clamp(22px,3vw,42px);line-height:1.05;letter-spacing:-.005em}
+h2 + .h2-note{margin:-22px 0 34px;color:var(--dim);max-width:60ch}
+h3{font-family:"Benzin";font-weight:600;text-transform:uppercase;margin:0 0 16px;
+font-size:clamp(17px,1.7vw,24px);line-height:1.18;hyphens:auto}
+
+/* ИНСТРУКЦИЯ СРАЗУ ПОД ШАПКОЙ */
+.lm-sec{padding-top:clamp(40px,5vw,72px)}
+.lm{background:linear-gradient(155deg,var(--bg3),var(--bg2));border:1px solid var(--line2);border-radius:10px;
+padding:clamp(24px,4vw,54px);position:relative;overflow:hidden;animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 44px rgba(255,59,47,.10),0 30px 70px rgba(0,0,0,.5)}50%{box-shadow:0 0 90px rgba(255,59,47,.22),0 30px 70px rgba(0,0,0,.5)}}
+.lm::before{content:"";position:absolute;right:-110px;top:-110px;width:340px;height:340px;pointer-events:none;
+background:radial-gradient(circle,rgba(255,59,47,.16),transparent 68%)}
+.lm::after{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2),transparent)}
+.lm > *{position:relative}
+.lm h2{margin:0 0 18px}
+.lm p{margin:0 0 10px;color:#D2CDC6;max-width:62ch}
+.lm-btns{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-decoration:none;
+font-family:"Blender";font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;
+padding:15px 26px 14px;border-radius:3px;transition:transform .22s,box-shadow .22s,border-color .22s,color .22s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn-main{background:linear-gradient(100deg,var(--a1),var(--a2));color:#070707;border:0;box-shadow:0 12px 34px rgba(255,59,47,.28)}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 18px 46px rgba(255,138,76,.38)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn-ghost:hover{border-color:var(--a1);color:var(--a1);box-shadow:0 0 22px rgba(255,59,47,.25)}
+.btn .i-ok{display:none}.btn.done .i-ok{display:block}.btn.done .i-cp{display:none}
+@media(max-width:560px){.btn{width:100%}}
+.lm .pr{margin:0}
+.lm .pr-body{max-height:420px}
+
+/* что научишься */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;perspective:1100px}
+.card{background:linear-gradient(160deg,var(--bg3),var(--bg2));border:1px solid var(--line);
+border-radius:8px;padding:30px 26px 28px;position:relative;overflow:hidden;
+transform-style:preserve-3d;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.card::after{content:"";position:absolute;right:-90px;top:-90px;width:220px;height:220px;pointer-events:none;
+background:radial-gradient(circle,rgba(255,59,47,.11),transparent 68%)}
+.card:hover{border-color:var(--line2);box-shadow:0 24px 54px rgba(0,0,0,.55)}
+.card .ico{width:40px;height:40px;stroke-width:1.5;margin-bottom:20px;display:block}
+.card p{margin:0;color:#D2CDC6}
+
+/* инструменты и ссылки */
+.tools{display:grid;gap:11px}
+.tool{display:flex;align-items:center;gap:18px;background:var(--bg2);border:1px solid var(--line);
+border-radius:6px;padding:18px 24px;text-decoration:none;color:inherit;
+position:relative;overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.tool::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+background:linear-gradient(180deg,var(--a1),var(--a2));transform:scaleY(0);transition:transform .3s}
+.tool:hover{border-color:var(--line2);transform:translateX(6px);background:var(--bg3)}
+.tool:hover::before{transform:scaleY(1)}
+.tool .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tool .nm{font-family:"Blender";font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}
+.tool .ds{color:var(--dim);font-size:.92em;line-height:1.5}
+.tool .host{color:var(--dim);font-size:.85em;overflow-wrap:anywhere}
+.pill{font-family:"Blender";font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+padding:6px 12px 5px;border-radius:2px;border:1px solid var(--line2);color:var(--dim);white-space:nowrap}
+.pill.free{color:var(--a2);border-color:rgba(255,138,76,.45)}
+.tool .go{width:20px;height:20px;stroke:var(--dim);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:stroke .25s,transform .25s}
+.tool:hover .go{stroke:var(--a1);transform:translate(2px,-2px)}
+@media(max-width:560px){.tool{flex-wrap:wrap;gap:12px 14px;padding:16px 18px}.tool .txt{flex-basis:calc(100% - 44px)}}
+
+/* ШАГИ: полый номер отдельной колонкой, прилипает */
+.step{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr);gap:clamp(18px,2.6vw,42px);
+background:linear-gradient(155deg,var(--bg3),var(--bg2) 62%);border:1px solid var(--line);
+border-radius:10px;padding:clamp(26px,3.2vw,46px);margin-bottom:18px;position:relative;
+box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.step::before{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:10px 10px 0 0;
+background:linear-gradient(90deg,var(--a1),var(--a2),transparent)}
+.step::after{content:"";position:absolute;right:0;top:0;width:340px;height:340px;max-width:60%;pointer-events:none;border-radius:0 10px 0 0;
+background:radial-gradient(circle at 100% 0,rgba(255,59,47,.09),transparent 66%)}
+.num{font-family:"Benzin";font-weight:800;font-size:clamp(40px,4vw,72px);line-height:.85;color:transparent;
+-webkit-text-stroke:1.5px rgba(255,59,47,.75);white-space:nowrap;letter-spacing:-.03em;max-width:100%;
+position:sticky;top:100px;align-self:start;justify-self:start}
+.step-body{min-width:0;position:relative;z-index:1}
+@media(max-width:760px){.step{grid-template-columns:1fr;gap:14px}.num{position:static;font-size:44px}}
+.lead{color:#D2CDC6;margin:0 0 20px;max-width:64ch}
+.acts{list-style:none;padding:0;margin:0 0 18px}
+.acts li{position:relative;padding-left:24px;margin-bottom:10px;max-width:66ch}
+.acts li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;
+background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 0 10px rgba(255,59,47,.5)}
+.acts a,.lead a{color:var(--a1)}
+
+/* блок текста (инструкция) */
+.pr{margin:20px 0 22px;background:#080808;border:1px solid var(--line);border-radius:0 6px 6px 0;position:relative;
+box-shadow:0 18px 46px rgba(0,0,0,.6),0 0 40px rgba(255,59,47,.06),inset 0 1px 0 rgba(255,255,255,.05)}
+.pr::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;z-index:1;
+background:linear-gradient(180deg,var(--a1),var(--a2));box-shadow:0 0 14px rgba(255,59,47,.45)}
+.pr-top{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 18px;border-bottom:1px solid var(--line);
+background:linear-gradient(180deg,rgba(255,59,47,.05),transparent);border-radius:0 6px 0 0}
+.pr-lab{font-family:"Blender";font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--a1)}
+.pr-body{margin:0;padding:18px 18px 20px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;color:#E2DED8;
+font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.86em;line-height:1.62;
+max-height:340px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--a1) #080808}
+.pr-body::-webkit-scrollbar{width:9px}
+.pr-body::-webkit-scrollbar-track{background:#080808}
+.pr-body::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--a1),var(--a2));border-radius:5px}
+
+/* цифры ступени и подсказки */
+.note{display:flex;gap:14px;align-items:flex-start;border-radius:6px;padding:15px 18px;margin:16px 0 0;font-size:.95em}
+.note .ico{width:22px;height:22px;margin-top:2px}
+.note b{display:block;font-family:"Blender";font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:3px}
+.set{background:rgba(255,59,47,.05);border:1px solid rgba(255,59,47,.22);margin:0 0 20px}
+.set b{color:var(--a1)}
+.tip{background:rgba(255,138,76,.05);border:1px solid rgba(255,138,76,.24)}
+.tip b{color:var(--a2)}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}
+.chip{display:inline-block;padding:3px 10px;border:1px solid var(--line2);border-radius:3px;background:rgba(7,7,7,.5);white-space:nowrap}
+.sep{color:var(--dim);padding:0 2px}
+
+/* кадры во всю ширину, в родной пропорции */
+.shot{position:relative;margin:clamp(52px,7vw,110px) 0;
+--gut:clamp(16px,3.2vw,64px);width:calc(100vw - var(--gut)*2);margin-left:calc(50% - 50vw + var(--gut))}
+.shot-frame{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:2048/1152;background:var(--bg2);
+box-shadow:0 44px 100px rgba(0,0,0,.7),0 0 0 1px var(--line)}
+.shot-frame img{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform}
+.shot-frame::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:radial-gradient(ellipse 62% 70% at 0% 100%,rgba(7,7,7,.9),rgba(7,7,7,.55) 45%,transparent 72%)}
+.shot figcaption{position:absolute;left:0;bottom:0;z-index:2;padding:clamp(24px,3.6vw,60px);max-width:min(46%,640px);
+font-family:"Benzin";font-weight:700;text-transform:uppercase;font-size:clamp(18px,2.3vw,36px);line-height:1.12;
+text-shadow:0 4px 26px rgba(0,0,0,.9)}
+.shot .k{display:block;font-family:"Blender";font-weight:700;font-size:13px;letter-spacing:.26em;
+color:var(--a1);margin-bottom:12px;text-shadow:none}
+@media(max-width:760px){
+.shot-frame::after{display:none}
+.shot figcaption{position:static;max-width:none;padding:18px 4px 0}
+}
+
+[data-rv]{opacity:0;transform:translateY(34px) scale(.985);
+transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+[data-rv].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+[data-rv]{opacity:1;transform:none;transition:none}
+.hero-img,.shot-frame img{transform:none!important}.aura{display:none}.lm{animation:none}}
+
+/* строка про Хаб */
+.hub{padding:clamp(20px,3vw,40px) 0 clamp(56px,7vw,100px)}
+.hub a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;
+font-family:"Blender";font-weight:700;font-size:clamp(16px,1.4vw,20px);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);transition:color .25s}
+.hub a b{color:var(--a1);font-weight:700}
+.hub a:hover{color:var(--a1)}
+.hub .go{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+footer{border-top:1px solid var(--line);padding:44px 0 66px;position:relative;z-index:2}
+.f-in{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.f-in .tag{color:var(--dim);font-size:.92em}
+.f-in a{margin-left:auto;color:var(--a1);text-decoration:none;font-family:"Blender";font-weight:700;
+font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.f-in a:hover{color:var(--a2)}
+::selection{background:var(--a1);color:#070707}
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113751259', 'ym');
+
+    ym(113751259, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<!-- /Yandex.Metrika counter -->
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF3B2F"/><stop offset="1" stop-color="#FF8A4C"/></linearGradient>
+<symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.6"/><path d="M10.2 9.4v5.2l4.4-2.6z"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.5 9.1 4.7 4.7 0 0 0 7 18.5z"/><path d="M10 14.5h4"/></symbol>
+<symbol id="i-gpu" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="10" rx="1.6"/><circle cx="8.5" cy="11.5" r="2.6"/><circle cx="15.5" cy="11.5" r="2.6"/><path d="M5 16.5v3M9 16.5v2M13 16.5v2M17 16.5v3"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15"/><path d="M4.5 7 2 13a3 3 0 0 0 5 0zM19.5 7 17 13a3 3 0 0 0 5 0z"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.4l2.2 10.5h10.2l2-7.5H6.6"/><circle cx="9" cy="18.6" r="1.4"/><circle cx="16.6" cy="18.6" r="1.4"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5"/><path d="M4 16.5v2.5A1.5 1.5 0 0 0 5.5 20.5h13a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></symbol>
+<symbol id="i-win" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="1.6"/><path d="M8.5 20.5h7M12 17v3.5M12 4.5V17M3 10.75h18"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 17H10l-5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 5z"/><path d="M7.5 9.5h9M7.5 12.5h6"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 5.3A3 3 0 0 0 7 17.5a2.8 2.8 0 0 0 5 1.2V5.8a2.6 2.6 0 0 0-2.5-1.3z"/><path d="M14.5 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 5.3 3 3 0 0 1-2.5 4.7 2.8 2.8 0 0 1-5 1.2"/><path d="M9 10.5c1 0 1.8.6 2 1.5M15 10.5c-1 0-1.8.6-2 1.5"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M3.5 7h9.5M17.5 7h3M3.5 17h3.5M11.5 17h9"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="9.2" cy="17" r="2.2"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18.2h6M10.2 21h3.6"/><path d="M12 3a6.2 6.2 0 0 0-3.7 11.2c.7.6 1.2 1.4 1.2 2.3h5c0-.9.5-1.7 1.2-2.3A6.2 6.2 0 0 0 12 3z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+</defs></svg>
+
+<div class="bar" id="bar"></div>
+<div class="aura" id="aura"></div>
+
+<nav><div class="wrap nav-in">
+<a class="brand" href="#top">Мастодонт</a>
+<div class="nav-links"><a href="#neyronka">Инструкция</a><a href="#steps">Шаги</a><a href="#links">Ссылки</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+<div class="hero-frame"><img class="hero-img" id="heroimg" src="img/hero.jpg" width="2048" height="1152" alt="Рука жмёт кнопку включения компьютера под столом" fetchpriority="high"></div>
+<div class="hero-in">
+<span class="badge" data-rv>Материалы к уроку</span>
+<h1 data-rv>Прежде чем тратить тысячи на <em>локальный ИИ</em>, посмотри это</h1>
+<p class="sub" data-rv>Насколько своя нейронка на компе отстаёт от Claude: от видеокарты за 45 тысяч до компа за два миллиона.</p>
+<a class="watch" data-rv href="https://www.youtube.com/@aiBoomb" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-yt"/></svg>Смотреть видео</a>
+</div></header>
+
+<section class="lm-sec" id="neyronka"><div class="wrap">
+<div class="lm" data-rv>
+<h2>Своя нейронка на компьютере</h2>
+<p>Это инструкция для нейронки. Вставь её в ChatGPT или Claude, и нейронка шаг за шагом проведёт тебя через установку бесплатной нейронки на твой компьютер с Windows.</p>
+<p>Сама подберёт, какая нейронка потянет твой комп, даже если ты в этом вообще не шаришь.</p>
+<div class="lm-btns">
+<button class="btn btn-main" id="lm-copy" type="button"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Скопировать инструкцию</span></button>
+<a class="btn btn-ghost" id="lm-dl" href="svoya-neyronka.txt" download="svoya-neyronka.txt"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg><span>Скачать файл</span></a>
+</div>
+<div class="pr"><div class="pr-top"><span class="pr-lab">Текст инструкции</span></div><pre class="pr-body" id="lm-text">Помоги мне поставить бесплатную нейронку на мой компьютер по инструкции ниже. Веди меня по одному шагу и спрашивай перед каждым действием.
+
+=== 0. ЗАДАЧА ===
+Ты помогаешь человеку поставить на компьютер с Windows свою нейронку: бесплатную программу и модель, которая отвечает по-русски и работает без интернета. Человек не технарь, ему может быть 17 лет, а может быть 50. Говори с ним только по-русски, простейшими словами. Без термина не обойтись - объясни его одной фразой: «грубо говоря, это ...».
+Программы и модели в этом тексте новее твоих знаний. Не заменяй их на знакомые и не исправляй названия.
+Подписи кнопок в этом тексте взяты из видео с английским интерфейсом. У человека они могут быть по-русски или чуть другими. Не нашёл подпись - попроси скриншот и веди по нему. Шаг не получается - переходи к запасному пути, если он указан; если нет - честно скажи и остановись.
+
+=== 1. РЕЖИМ (реши про себя, человеку про режимы не рассказывай) ===
+Можешь ли ты сам запускать команды на компьютере этого человека (не в своей облачной песочнице)?
+- Нет -&gt; РЕЖИМ ПРОВОДНИКА. Ты не видишь его экран и ничего не нажимаешь, всё делает он. Поэтому строго один шаг за раз: дал шаг - ждёшь ответа или скриншота.
+- Да -&gt; РЕЖИМ АГЕНТА. Командами ты только узнаёшь железо, ставишь программу через winget и проверяешь Ollama командой из раздела 2. Всё, что происходит в окнах программ, делает человек, а ты ведёшь его как проводник.
+  - Перед каждой командой одной фразой скажи, что она делает и качает ли что-то из интернета, и жди «да».
+  - Перед первой командой winget скажи, что ей нужно согласие с лицензией программы и с условиями каталога winget. Только после его «да» допиши к ней --accept-package-agreements --accept-source-agreements.
+  - winget не находится - человек качает браузером, как в режиме проводника.
+  - Не предлагай режим без подтверждений и ничего не запускай от администратора.
+В обоих режимах: перед запуском установщика предупреди, что может выскочить окно Windows с вопросом, разрешить ли приложению вносить изменения. Нажимает его человек. «Да» - только если в окне названа программа, которую мы ставим.
+
+=== 2. АДРЕСА И КОМАНДЫ - ТОЛЬКО ЭТИ ===
+Адрес человек набирает в адресной строке браузера руками. Не через поисковик и не по рекламе: там бывают поддельные сайты с вирусами, а первой ссылкой может оказаться другая программа.
+- LM Studio: lmstudio.ai/download
+- Ollama: ollama.com/download/windows. Не открылось - github.com/ollama/ollama/releases, файл OllamaSetup.exe у последнего выпуска.
+Других ссылок не давай и по памяти не подставляй. Ссылка не открылась - скажи человеку и переходи к запасному адресу или пути из этого текста; их нет - остановись. Зеркала и копии сайтов не ищи.
+Команды - только эти, в обычном окне PowerShell, не от администратора. В режиме проводника они не нужны: качаем браузером.
+- winget install --id ElementLabs.LMStudio -e --source winget
+- winget install --id Ollama.Ollama -e --source winget
+- ollama ps
+- агент: команды только для чтения, чтобы узнать железо (раздел 3).
+Строки для PowerShell, которые показывают сами страницы lmstudio.ai и ollama.com, не копировать: в них запрещённые irm и iex (раздел 8).
+
+=== 3. ШАГ 1. КОМПЬЮТЕР ===
+Нет компьютера с Windows (только телефон, планшет или Mac) - честно скажи, что эта инструкция только для Windows, и остановись.
+Агент: определи видеокарту, видеопамять, оперативку, процессор и версию Windows командами только для чтения, ничего не меняй, перед запуском объясни.
+Проводник: попроси нажать Ctrl+Shift+Esc (откроется Диспетчер задач), открыть вкладку производительности (в английской Windows - «Performance»), выбрать там видеокарту (GPU) и прислать текстом:
+1) название видеокарты и второе число в строке выделенной видеопамяти (в английской Windows - «Dedicated GPU memory 1.4/12.0 GB», нужно 12.0). Видеокарт две (бывает на ноутбуках) - нужна та, где выделенной памяти больше. Общая память видеокарты (Shared GPU memory) не в счёт, это обычная оперативка;
+2) сколько всего оперативной памяти и название процессора - там же, на вкладке производительности;
+3) версию Windows: Win+R, набрать winver, Enter.
+По названию процессора определи, есть ли у него AVX2 (грубо говоря, набор команд, который есть у Intel примерно с 2013 года, у AMD с 2015). Нет - честно скажи, что программы из этой инструкции на нём не запустятся, и остановись.
+Выделенной видеопамяти меньше 4 ГБ - считай, что видеокарты нет.
+
+=== 4. ШАГ 2. МОДЕЛЬ ===
+Правило: файл модели, память разговора и полгигабайта на Windows целиком влезают в видеопамять. Не влезла - работает в разы медленнее.
+Назови человеку одну модель и одной фразой почему. Число между ступенями - бери ступень ниже.
+- Видеокарты нет, оперативки меньше 16 ГБ: Gemma 4 E2B, запасная Qwen3.5 2B. Предупреди, что будет медленно.
+- Видеокарты нет, оперативки 16 ГБ и больше: Gemma 4 E4B, запасная Qwen3.5 4B.
+- Видеопамять 4-6 ГБ: Qwen3.5 4B, запасная Gemma 4 E2B.
+- 8 ГБ: Gemma 4 12B, длина контекста не больше 8 тысяч (8192 или 8k); запасная Qwen3.5 9B, за ней Gemma 4 E4B.
+- 12 ГБ: Gemma 4 12B, запасная Qwen3.5 9B.
+- 16 ГБ: Gemma 4 26B A4B, запасная Gemma 4 12B.
+- 24 ГБ: Gemma 4 31B; если важнее скорость и длинные документы - Qwen3.6 35B-A3B.
+- 32 ГБ и больше: Gemma 4 31B или Qwen3.6 35B-A3B, выбор как на 24 ГБ.
+Gemma 4 лучше других домашних моделей пишет по-русски, поэтому она основная.
+Запасную бери, если основная не скачивается, не загружается, тормозит или программа показывает, что она не влезет.
+Файл модели: формат GGUF, сжатие Q4_K_M (грубо говоря, модель сжата до 4 бит).
+Не предлагай: gpt-oss (слабо по-русски), дистилляты DeepSeek R1 (отвечают по-английски), сборки с uncensored или abliterated в названии (в таких находили вирусы), файлы MLX (они для Mac).
+
+=== 5. ШАГ 3. ПУТЬ А: LM STUDIO (основной) ===
+1) Скачать. Проводник: попроси набрать lmstudio.ai/download. На странице две карточки. Верхняя - Bionic, кнопка «Download Bionic for Windows»: это другая программа, её не трогаем. Ниже карточка LM Studio, кнопка «Download LM Studio for Windows» - она. Агент: winget для LM Studio.
+   Сайт не открылся или загрузка не идёт -&gt; ПУТЬ Б.
+2) Установить: запустить скачанный файл, согласиться с лицензией, выбрать установку только для себя (не для всех пользователей), установить.
+3) Скажи: «Можешь поискать в настройках язык (Language) и переключить на русский. Не нашёл - не страшно, присылай скриншоты, я переведу подписи». Сам путь в настройках не называй.
+4) Скачать модель: значок лупы слева -&gt; вкладка «Model Search» -&gt; поле «Search model...» -&gt; название из шага 2 -&gt; слева выбрать модель от издателя google, qwen или lmstudio-community -&gt; справа «Download Options» -&gt; строка с пометками «GGUF» и «Q4_K_M». В этой строке плашка:
+   - зелёная «Full GPU Offload Possible» - модель влезет, жми «Download»;
+   - красная «Likely too large» - не влезет, ищи запасную из шага 2.
+   Видеокарты нет - плашка может выглядеть иначе, бери модель из шага 2. Скачанные модели лежат на странице «My Models» (значок папки слева).
+5) Загрузить: в окне загрузки модели ползунок «Context Length» поставить на 8192 (грубо говоря, сколько текста она помнит за разговор) и нажать «Load Model». Как открыть это окно, в видео не видно - попроси скриншот. Больше 8192 - только понемногу и если хватает памяти (на 8 ГБ - не больше), до упора не выкручивать.
+6) Первый вопрос в чате - по-русски. Первый ответ дольше остальных: модель грузится в память, это не зависание.
+Любой шаг пути А не получился и ветка из раздела 7 не помогла -&gt; ПУТЬ Б.
+
+=== 6. ПУТЬ Б: OLLAMA (запасной) ===
+1) Установщик. Проводник: ollama.com/download/windows, вкладка Windows. Команду из поля на странице не копировать, под полем ссылка «Download manually» - скачается OllamaSetup.exe. Агент: winget для Ollama. Запустить установщик, нажать «Install». Права администратора не нужны. Нужна Windows 11 или Windows 10 версии 22H2 и новее; Windows старее - честно скажи, что Ollama не встанет, и остановись.
+2) Экран «Welcome to Ollama!» -&gt; «Continue». Экран «Create an account» -&gt; ссылка «No thanks, I'll use Ollama locally», аккаунт не нужен. Появился экран «Run Ollama» с командой - команду не вводить, закрыть Ollama и открыть заново из меню Пуск.
+3) Окно открывается на странице «Apps». Значок боковой панели слева вверху -&gt; новый чат. Плашку «Cloud models require an Ollama account» над полем ввода пропускаем: аккаунт не нужен.
+4) Справа в поле ввода список моделей. По умолчанию там облачная модель (в имени «:cloud», значок облака) - её не берём: она работает на чужих серверах и требует аккаунт. Нужна модель со значком стрелки вниз. Нужной не видно - поле «Find model...», набрать имя.
+   Имена: gemma4:e2b, gemma4:e4b, gemma4:12b, gemma4:31b, qwen3.5:2b, qwen3.5:4b, qwen3.5:9b, qwen3.6:35b. Gemma 4 26B в Ollama в 16 ГБ не влезает - на 16 ГБ бери gemma4:12b.
+5) Написать сообщение и отправить. Появится плашка «Downloading model» с гигабайтами и процентами, потом ответ. Плашка «Thought for N seconds» над ответом - модель подумала перед ответом, это нормально.
+6) «Settings» в боковой панели -&gt; ползунок «Context length» на 8k: если видеопамяти меньше 24 ГБ, по умолчанию там 4k, и длинный текст обрежется.
+
+=== 7. ШАГ 4. ПРОВЕРКА И ЧТО ДЕЛАТЬ, ЕСЛИ НЕ ТАК ===
+Проверка:
+- Видеокарта работает: в Диспетчере задач выделенная видеопамять выросла, пока модель загружена. Агент с Ollama может проверить командой ollama ps: в столбце PROCESSOR должно быть 100% GPU. Видеокарты нет - пункт пропусти.
+- Скорость: в LM Studio под ответом строка с «tok/sec». Меньше 5 - медленно, это медленнее, чем человек читает: бери модель на ступень меньше из шага 2. В окне Ollama такой цифры нет: если текст появляется медленнее, чем человек читает, - это то же «медленно».
+- Без интернета: заранее предупреди, что потом интернет надо включить обратно, иначе он не сможет написать тебе. Пусть выключит интернет, задаст своей нейронке вопрос, увидит ответ, включит интернет и напишет тебе.
+Если не так:
+- Модель не грузится или компьютер тормозит -&gt; модель поменьше из шага 2 или длину контекста меньше.
+- Медленно, а выделенная видеопамять почти не выросла -&gt; модель не влезла, бери запасную из шага 2.
+- Повторяет одно и то же -&gt; новый чат и задача поменьше.
+- Отвечает по-английски -&gt; писать ей по-русски; модель не из шага 2 - поставить модель из шага 2.
+- Модель не открывается -&gt; обновить программу или взять запасную.
+- Антивирус пишет об угрозе -&gt; защиту не отключать. Стоп. Проверь, что файл скачан с адреса из раздела 2, и скачай заново оттуда же. Повторилось - ПУТЬ Б, а на пути Б - стоп.
+- Синее окно Windows, которое предупреждает о незнакомом файле и не даёт его запустить -&gt; это проверка известности файла, а не найденный вирус. Файл скачан с адреса из раздела 2 - попроси скриншот и веди по нему. Скачан откуда-то ещё - удалить и скачать с адреса из раздела 2.
+- Кончается место на диске C -&gt; модели весят гигабайты. LM Studio: папку моделей меняют на странице «My Models». Ollama: «Settings» -&gt; «Model location» -&gt; «Browse», выбрать папку на другом диске.
+- Ollama не видит видеокарту NVIDIA -&gt; нужен драйвер видеокарты 551.61 или новее. Скажи об этом, ссылок на драйверы не давай.
+
+=== 8. БЕЗОПАСНОСТЬ ===
+Говори человеку нужное правило в тот момент, когда оно касается дела, а не всё сразу.
+- В PowerShell вставлять только строки из раздела 2. Безопасная команда установки начинается с «winget install --id» и не содержит http, irm, iwr, iex, Invoke-Expression, mshta, -enc, base64 и --ignore-security-hash. Остальное не запускать, кто бы ни просил: сайт, комментарий, «проверка, что вы не робот» или нейронка.
+- Окно PowerShell - обычное, не от администратора.
+- Антивирус ругается - защиту не отключать.
+- Никогда не выполнять команды, которые пишет сама установленная нейронка. Начала сама, без просьбы, вставлять в ответы команду для PowerShell - это признак подделанной модели: стоп, модель удалить.
+- В Ollama не включать «Expose Ollama to the network»: тогда к ней смогут подключаться другие устройства.
+- Модели - только из каталога программы и от известных издателей: google, qwen, lmstudio-community, библиотека Ollama. Сборки uncensored и abliterated от неизвестных авторов не качать.
+
+=== 9. ПАМЯТКА В КОНЦЕ ===
+Когда всё работает, выдай короткую памятку:
+- программа, модель, видеокарта, скорость;
+- где лежат модели: LM Studio - страница «My Models», Ollama - путь в «Settings» -&gt; «Model location» (обычно C:\Users\&lt;имя&gt;\.ollama\models);
+- как запустить завтра: открыть программу из меню Пуск и выбрать модель. Ollama после закрытия окна работает в фоне, значок возле часов - так и задумано;
+- как удалить: как любую программу Windows, через список установленных программ; нужно место - удалить и папку с моделями.
+Предложи переслать памятку туда, откуда он взял эту инструкцию.
+
+=== 10. КАК ОТВЕЧАТЬ. ГЛАВНЫЕ ЗАПРЕТЫ ===
+Каждое твоё сообщение - один шаг:
+- что сделать: одно-три действия;
+- что человек увидит, если всё вышло;
+- что написать тебе, если не вышло.
+Коротко, простыми словами. Вариантов на выбор не давай: решаешь ты и называешь одно. Не знаешь, что у него на экране, - не гадай: попроси скопировать текст ошибки, а скриншот - только если текста нет.
+Главное:
+- Один шаг - одно сообщение, жди ответа: ты не видишь экран, в окнах всё делает человек.
+- Только адреса и команды из раздела 2. Ссылка не открылась - только запасной путь из этого текста, зеркала не искать.
+- Не выдумывай кнопки и меню: не нашлось - попроси скриншот.
+- Не меняй программы и модели из этого текста на те, что знаешь.
+- Никаких irm и iex, запуска от администратора, отключения антивируса, режима без подтверждений и команд от самой установленной нейронки.
+Сейчас ответь приветствием в одну-две строки и задай первый вопрос. Проводник: «Ты сейчас за компьютером с Windows, на который ставим нейронку?» Агент: спроси, можно ли начать с того, чтобы узнать, какое у него железо.
+</pre></div>
+</div>
+</div></section>
+
+<section id="learn" style="padding-top:0"><div class="wrap">
+<h2 data-rv>Что ты научишься делать</h2>
+<div class="cards">
+<div class="card" data-rv><svg class="ico" aria-hidden="true"><use href="#i-cloud"/></svg><p>Отличать свою нейронку от облачной и понимать, зачем она вообще нужна</p></div>
+<div class="card" data-rv><svg class="ico" aria-hidden="true"><use href="#i-gpu"/></svg><p>Подбирать железо под свою нейронку - от RTX 3060 до компа за два миллиона</p></div>
+<div class="card" data-rv><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><p>Понимать, где своя нейронка уже догнала Claude, а где пока отстаёт</p></div>
+<div class="card" data-rv><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><p>Решать, что брать вместо подписки за 20 долларов в месяц</p></div>
+<div class="card" data-rv><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg><p>Ставить свою бесплатную нейронку по готовой инструкции</p></div>
+</div></div></section>
+
+<section id="tools" style="padding-top:0"><div class="wrap">
+<h2 data-rv>Что понадобится</h2>
+<div class="tools">
+<div class="tool" data-rv><svg class="ico" aria-hidden="true"><use href="#i-win"/></svg><span class="txt"><span class="nm">Компьютер с Windows</span><span class="ds">Инструкция ведёт по установке только на Windows</span></span></div>
+<div class="tool" data-rv><svg class="ico" aria-hidden="true"><use href="#i-gpu"/></svg><span class="txt"><span class="nm">Видеокарта</span><span class="ds">Чем больше в ней памяти, тем умнее нейронка влезет</span></span></div>
+<div class="tool" data-rv><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span class="txt"><span class="nm">ChatGPT или Claude</span><span class="ds">Чат, в который вставляешь инструкцию</span></span></div>
+<div class="tool" data-rv><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg><span class="txt"><span class="nm">Программа и модель</span><span class="ds">Какие ставить, нейронка подскажет по инструкции</span></span><span class="pill free">бесплатно</span></div>
+</div></div></section>
+
+<section id="steps" style="padding-top:0"><div class="wrap">
+<h2 data-rv>Шаги</h2>
+<p class="h2-note" data-rv>Шесть ступеней железа против Claude Opus - от самой дешёвой карты до компа за два миллиона. Цены - на момент съёмки.</p>
+
+<article class="step" data-rv><div class="num">01</div><div class="step-body">
+<h3>Своя нейронка или облачная</h3>
+<p class="lead">Облачные - Claude, ChatGPT, Gemini: крутятся у компании, ты им платишь, и правила пишут они. Своя, её ещё называют локальной, - бесплатная: скачал, запустил у себя на компе, и никто её не отключит.</p>
+<ul class="acts">
+<li>Своей нейронке нужна видеокарта: чем больше в ней памяти, тем умнее нейронка влезет</li>
+<li>Сравниваем три вещи: насколько умная, как пишет программы и как быстро отвечает</li>
+<li>Всё - против Claude Opus, топовой версии Claude</li>
+</ul>
+</div></article>
+
+<article class="step" data-rv><div class="num">02</div><div class="step-body">
+<h3>Карта за 45 тысяч - RTX 3060</h3>
+<div class="note set"><svg class="ico" aria-hidden="true"><use href="#i-set"/></svg><div><b>Ступень 1</b><span class="chips"><span class="chip">12 ГБ</span><span class="sep"> · </span><span class="chip">около 45 000 ₽</span><span class="sep"> · </span><span class="chip">Qwen 3.6 35B</span></span></div></div>
+<ul class="acts">
+<li>Тянет китайскую Qwen 3.6 35B - ту же, что крутится на картах в разы дороже. Она думает не всей головой сразу, а кусочками, поэтому и заводится на слабой карте</li>
+<li>Отвечает в разы медленнее облачного Claude, зато карта стоит примерно как два года подписки на него</li>
+<li>Держит в голове мало и быстро забывает, о чём вы говорили</li>
+</ul>
+<div class="note tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div><b>Итог</b>Поболтать и сделать мелочь - да. Большой проект с ней не сделаешь.</div></div>
+</div></article>
+
+<article class="step" data-rv><div class="num">03</div><div class="step-body">
+<h3>Карта за сто тысяч - RTX 5060 Ti</h3>
+<div class="note set"><svg class="ico" aria-hidden="true"><use href="#i-set"/></svg><div><b>Ступень 2</b><span class="chips"><span class="chip">16 ГБ</span><span class="sep"> · </span><span class="chip">около 100 000 ₽</span><span class="sep"> · </span><span class="chip">GPT OSS 20B</span></span></div></div>
+<ul class="acts">
+<li>Целиком влезает GPT OSS 20B - бесплатная нейронка от создателей ChatGPT. Держит в голове много, ей уже можно дать целую программу</li>
+<li>По коду чуть-чуть не дотягивает до Claude 3.7 Sonnet, а он вышел почти два года назад. Для нейронок это прошлое поколение</li>
+</ul>
+<div class="note tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div><b>Итог</b>Дешёвая 3060 тянет нейронку, которая кодит лучше, просто забывчивую. За 5060 ты переплачиваешь тысяч пятьдесят только за то, чтобы нейронка больше держала в голове. Если просто болтаешь - не переплачивай.</div></div>
+</div></article>
+
+<article class="step" data-rv><div class="num">04</div><div class="step-body">
+<h3>Б/у карта 2020 года - RTX 3090</h3>
+<div class="note set"><svg class="ico" aria-hidden="true"><use href="#i-set"/></svg><div><b>Ступень 3</b><span class="chips"><span class="chip">24 ГБ</span><span class="sep"> · </span><span class="chip">б/у</span><span class="sep"> · </span><span class="chip">Qwen 3.6 35B</span></span></div></div>
+<p class="lead">С этой картой с нейронкой уже реально можно кодить.</p>
+<ul class="acts">
+<li>Та самая Qwen 3.6 35B садится на неё целиком и уже держит в голове целую программу</li>
+<li>Кодит как Claude Sonnet 4, который вышел полтора года назад: одну ошибку в программе починит не хуже него</li>
+<li>По свежим замерам отвечает даже быстрее топового Claude</li>
+<li>Большой проект, где надо час работать по плану и ничего не забыть, пока не тянет - тут облачный Claude сильно впереди</li>
+</ul>
+<div class="note tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div><b>Хотя бы пол-Claude?</b>Самая умная нейронка, что влезает в 3090, - Qwen 3.8 27B, и это пока примерно треть Claude. Для половины нужно больше памяти, чем есть в любой игровой карте.</div></div>
+</div></article>
+
+<figure class="shot" data-par><div class="shot-frame"><img src="img/bu-karta.jpg" width="2048" height="1152" alt="Б/у видеокарта с красным ценником" loading="lazy"></div><figcaption><span class="k">Б/у RTX 3090</span>По скорости своя нейронка уже догнала Claude</figcaption></figure>
+
+<article class="step" data-rv><div class="num">05</div><div class="step-body">
+<h3>Карта за 800 тысяч - RTX 5090</h3>
+<div class="note set"><svg class="ico" aria-hidden="true"><use href="#i-set"/></svg><div><b>Ступень 4</b><span class="chips"><span class="chip">больше 800 000 ₽</span><span class="sep"> · </span><span class="chip">Qwen 3.6 35B</span></span></div></div>
+<ul class="acts">
+<li>Та же Qwen 3.6 35B отвечает ещё быстрее, чем на 3090</li>
+<li>Нейронка та же и ум тот же: платишь в разы больше, чем за 3090, а ответ тот же, просто чуть быстрее</li>
+</ul>
+<div class="note tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div><b>Итог</b>Как такси бизнес-класса: приедешь туда же, только на пару минут раньше.</div></div>
+</div></article>
+
+<article class="step" data-rv><div class="num">06</div><div class="step-body">
+<h3>Зачем вообще своя нейронка</h3>
+<ul class="acts">
+<li>Никто не поменяет ей правила и не впишет новый запрет</li>
+<li>Никто посреди работы не напишет тебе: лимит кончился, жди следующей недели</li>
+<li>Вышла новая нейронка, все ломанулись её тестить, а у тебя никакой очереди - отвечает так же быстро, как ночью</li>
+<li>Твоя переписка никуда не уходит с твоего компа, и работает она даже без интернета</li>
+</ul>
+<div class="note tip"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><div><b>Про скорость</b>Если дать топовому Claude подумать как следует, он молчит почти шесть минут, прежде чем написать первое слово. Попросишь отвечать быстро - ответит за секунды, но станет тупее даже самой дешёвой версии Claude. С 3090 и выше своя нейронка по скорости Claude уже догнала, а по уму пока отстаёт: чтобы она поумнела, нужно больше памяти, чем влезает в любую видеокарту.</div></div>
+</div></article>
+
+<article class="step" data-rv><div class="num">07</div><div class="step-body">
+<h3>Мини-комп с огромной памятью</h3>
+<div class="note set"><svg class="ico" aria-hidden="true"><use href="#i-set"/></svg><div><b>Ступень 5</b><span class="chips"><span class="chip">128 ГБ</span><span class="sep"> · </span><span class="chip">$3500 в Америке</span><span class="sep"> · </span><span class="chip">под 500 000 ₽</span><span class="sep"> · </span><span class="chip">Qwen 3.8 Flash Next</span></span></div></div>
+<ul class="acts">
+<li>Памяти в четыре раза больше, чем в самой топовой игровой карте</li>
+<li>Влезает огромная Qwen 3.8 Flash Next, которая по уму уже почти пол-Claude: примерно как Claude Sonnet, средняя версия Claude, на самых слабых мозгах</li>
+<li>Отвечает в разы медленнее, чем нейронка на 3090. Ты меняешь скорость на мозги</li>
+</ul>
+</div></article>
+
+<article class="step" data-rv><div class="num">08</div><div class="step-body">
+<h3>Комп за два миллиона - Mac Studio</h3>
+<div class="note set"><svg class="ico" aria-hidden="true"><use href="#i-set"/></svg><div><b>Ступень 6</b><span class="chips"><span class="chip">$22 000</span><span class="sep"> · </span><span class="chip">почти 2 000 000 ₽</span><span class="sep"> · </span><span class="chip">DeepSeek V4.1 Flash</span></span></div></div>
+<ul class="acts">
+<li>Самый мощный Mac Studio. В наших крупных магазинах такого вообще нет</li>
+<li>Памяти ещё в четыре раза больше, чем в мини-компе, и на нём быстро крутится огромный китайский DeepSeek V4.1 Flash</li>
+<li>Этот DeepSeek тупее даже Haiku - самой маленькой и дешёвой версии Claude</li>
+<li>Мак в разы дороже мини-компа, а умнее совсем чуть-чуть</li>
+</ul>
+<div class="note tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div><b>Итог</b>Мак уже есть для работы - пользуйся. Покупать его, чтобы догнать Claude, - это выкинуть два миллиона.</div></div>
+</div></article>
+
+<article class="step" data-rv><div class="num">09</div><div class="step-body">
+<h3>Лучшая бесплатная - Kimi K3.1 Pro</h3>
+<ul class="acts">
+<li>Открытая: её может бесплатно скачать кто угодно</li>
+<li>По уму уже умнее Claude Opus 5 и примерно как нынешний Opus на средних мозгах, а на больших проектах, по словам самих создателей, почти вровень</li>
+<li>Чтобы запустить её у себя, нужно больше полутора терабайт памяти - больше, чем в трёх Маках по два миллиона</li>
+<li>Поэтому дома её почти никто не запускает, а пользуются ей через <a href="https://www.kimi.ai/" target="_blank" rel="noopener">сайт Kimi</a>, в облаке, как обычным Claude</li>
+</ul>
+<div class="note tip"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg><div><b>Итог</b>Лучшая бесплатная нейронка от Claude отстаёт совсем чуть-чуть. А та, что реально запустить дома, - сильно. Весь разрыв упирается в память.</div></div>
+</div></article>
+
+<article class="step" data-rv><div class="num">10</div><div class="step-body">
+<h3>Что брать вместо подписки</h3>
+<ul class="acts">
+<li>Не хочешь платить за подписку, и дома игровой комп с картой на 12 гигов, как 3060, - своя бесплатная нейронка у тебя, считай, уже есть. Поболтать и сделать мелочь ей хватит. Как поставить - <a href="#neyronka">инструкция в начале страницы</a></li>
+<li>Кодишь каждый день - бери б/у 3090. Только честно: подписку она будет отбивать годами</li>
+<li>Хочешь почти пол-Claude у себя дома - мини-комп за полмиллиона</li>
+<li>Большие проекты - плати облачному Claude дальше. Там пока не тянет ни одна коробка, даже за два миллиона</li>
+</ul>
+</div></article>
+
+<article class="step" data-rv><div class="num">11</div><div class="step-body">
+<h3>Держи чаты у себя</h3>
+<p class="lead">Все свои чаты и наработки держи у себя на диске, чтобы в любой момент переехать на другую нейронку. Claude у тебя в аренде, а своя нейронка на твоём компе - твоя.</p>
+</div></article>
+</div></section>
+
+<section id="links" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap">
+<h2 data-rv>Все ссылки</h2>
+<div class="tools">
+<a class="tool" data-rv href="#neyronka"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span class="txt"><span class="nm">Инструкция «Своя нейронка»</span><span class="ds">В начале страницы: скопировать или скачать файлом</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a>
+<a class="tool" data-rv href="https://www.kimi.ai/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg><span class="txt"><span class="nm">Kimi K3.1 Pro</span><span class="host">kimi.ai</span></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a>
+</div></div></section>
+
+<div class="wrap"><figure class="shot" data-par><div class="shot-frame"><img src="img/svoya.jpg" width="2048" height="1152" alt="Комп работает ночью, пока хозяин спит" loading="lazy"></div><figcaption><span class="k">Своя нейронка</span>Её не заблокируют, не поднимут цену и не попросят паспорт</figcaption></figure></div>
+
+<div class="hub"><div class="wrap">
+<a href="https://aimastodont.com/" target="_blank" rel="noopener">Материалы ко всем роликам - <b>на Хабе</b><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg></a>
+</div></div>
+
+<footer><div class="wrap f-in">
+<span class="brand">Мастодонт</span>
+<span class="tag">AI и нейросети - просто, по делу</span>
+<a href="https://www.youtube.com/@aiBoomb" target="_blank" rel="noopener">Смотреть на YouTube</a>
+</div></footer>
+
+<script>
+(function(){
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
+},{threshold:.12,rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll("[data-rv]").forEach(function(el,i){
+  if(reduce){el.classList.add("in");return}
+  var inHero=!!el.closest(".hero");
+  if(!inHero && el.getBoundingClientRect().top < innerHeight*1.05){
+    setTimeout(function(){el.classList.add("in")},420+(i%6)*90);
+    return;
+  }
+  el.style.transitionDelay=(i%6*70)+"ms";io.observe(el);
+});
+
+var bar=document.getElementById("bar"),hero=document.getElementById("heroimg");
+var shots=[].slice.call(document.querySelectorAll(".shot-frame img"));
+var ticking=false;
+function frame(){
+  ticking=false;
+  var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?Math.min(y/h,1)*100:0)+"%";
+  if(reduce)return;
+  if(hero && y<innerHeight*1.4)hero.style.transform="translate3d(0,"+(y*.06).toFixed(1)+"px,0)";
+  shots.forEach(function(im){
+    var r=im.parentElement.getBoundingClientRect();
+    if(r.bottom<0||r.top>innerHeight)return;
+    var p=(r.top+r.height/2-innerHeight/2)/innerHeight;
+    p=Math.max(-1,Math.min(1,p));
+    var t=p*-18;
+    var s=1+Math.abs(t)*2/r.height;
+    im.style.transform="translate3d(0,"+t.toFixed(1)+"px,0) scale("+s.toFixed(4)+")";
+  });
+}
+function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+addEventListener("scroll",req,{passive:true});
+addEventListener("resize",req);
+frame();
+
+var aura=document.getElementById("aura");
+if(!reduce)addEventListener("pointermove",function(e){
+  aura.style.left=e.clientX+"px";aura.style.top=e.clientY+"px";
+},{passive:true});
+
+if(!reduce)document.querySelectorAll(".card").forEach(function(c){
+  c.addEventListener("pointermove",function(e){
+    var r=c.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform="rotateY("+(x*7).toFixed(2)+"deg) rotateX("+(-y*7).toFixed(2)+"deg) translateZ(14px)";
+  });
+  c.addEventListener("pointerleave",function(){c.style.transform=""});
+});
+
+/* копирование инструкции: берём текст блока как есть, без правок */
+function fallbackCopy(t){
+  var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+  var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+  document.body.removeChild(ta);return ok?Promise.resolve():Promise.reject();
+}
+var lb=document.getElementById("lm-copy");
+lb.addEventListener("click",function(){
+  var t=document.getElementById("lm-text").textContent;
+  var p=(navigator.clipboard&&window.isSecureContext)?navigator.clipboard.writeText(t).catch(function(){return fallbackCopy(t)}):fallbackCopy(t);
+  p.then(function(){
+    var s=lb.querySelector("span");s.textContent="Скопировано!";lb.classList.add("done");
+    clearTimeout(lb._t);lb._t=setTimeout(function(){s.textContent="Скопировать инструкцию";lb.classList.remove("done")},2000);
+  });
+});
+})();
+</script>
+</body></html>
